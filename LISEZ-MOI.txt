@@ -1,0 +1,64 @@
+﻿MES COMPTES - VERSION FIREBASE
+==============================
+
+Les noms des menus Firebase peuvent changer un peu d'une année à l'autre.
+
+ETAPE 1 - Créer le projet
+  - Allez sur https://console.firebase.google.com
+  - "Ajouter un projet", nom : mes-comptes. Google Analytics : non.
+  - Prenez un projet à part, pas celui des applis de chantier.
+
+ETAPE 2 - Créer votre accès
+  - Menu Authentication, "Commencer".
+  - Choisissez "Adresse e-mail/Mot de passe", activez, enregistrez.
+  - Onglet Utilisateurs (Users), "Ajouter un utilisateur" :
+    votre e-mail et un mot de passe long, qui ne sert nulle part ailleurs.
+  - Onglet Paramètres, "Actions des utilisateurs" :
+    décochez l'autorisation de créer un compte. Personne d'autre ne pourra s'inscrire.
+
+ETAPE 3 - Créer la base
+  - Menu Firestore Database, "Créer une base de données".
+    (Attention : Firestore, pas Realtime Database.)
+  - Emplacement : europe-west9 (Paris). Il ne pourra plus être changé.
+  - Mode production.
+
+ETAPE 4 - Poser le verrou (très important)
+  - Dans Firestore, onglet Règles.
+  - Effacez tout, collez le contenu de regles-firestore.txt, puis "Publier".
+  - Sans cette étape, l'appli ne marche pas.
+
+ETAPE 5 - Relier l'appli
+  - Roue dentée, "Paramètres du projet", tout en bas "Vos applications".
+  - Cliquez sur l'icône Web </>, nom : mes-comptes. Pas besoin de Firebase Hosting.
+  - Firebase affiche apiKey, authDomain, projectId, appId...
+  - Ouvrez firebase-config.js avec le Bloc-notes et recopiez ces 4 valeurs
+    entre les guillemets, à la place de COLLER ICI. Enregistrez.
+  Ces valeurs ne sont pas secrètes. Ce sont le mot de passe et les règles
+  de l'étape 4 qui protègent vos comptes.
+
+ETAPE 6 - Essayer sur le PC et y mettre vos comptes
+  - Double-cliquez sur index.html (dans le même Chrome que d'habitude).
+  - Connectez-vous avec l'e-mail et le mot de passe de l'étape 2.
+  - Cliquez sur "Les mettre sur Firebase" : vos comptes actuels sont repris.
+    Si le bouton n'apparaît pas, faites "Sauvegarder" dans mes-comptes-13.html,
+    puis "Reprendre une sauvegarde" ici.
+  - Vérifiez les soldes.
+
+ETAPE 7 - Le mettre sur le téléphone (avec GitHub, comme vos autres applis)
+  - GitHub Desktop : ajoutez ce dossier comme nouveau dépôt, nom : mes-comptes.
+  - Publiez-le en décochant "Keep this code private" (GitHub gratuit l'exige pour Pages).
+    Le code est public, vos comptes non : ils sont dans Firebase, derrière le mot de passe.
+  - Sur github.com, dans le dépôt : Settings, Pages, branche main, Save.
+  - Au bout de quelques minutes, GitHub donne une adresse en https://....github.io/mes-comptes/
+  - Ouvrez-la sur le téléphone et connectez-vous.
+      iPhone : Safari, bouton Partager, "Sur l'écran d'accueil".
+      Android : Chrome, menu, "Ajouter à l'écran d'accueil".
+
+A SAVOIR
+  - Ne mettez JAMAIS vos sauvegardes (.json ou .csv) dans ce dossier :
+    il est publié sur GitHub. Gardez-les dans Documents\Compte ou ailleurs.
+  - Une fois passé à Firebase, n'utilisez plus les anciens fichiers mes-comptes-XX.html :
+    ils ne sont pas reliés à Firebase.
+  - Continuez la sauvegarde sur PC : si vous effacez une opération par erreur,
+    elle disparaît aussi de Firebase. La sauvegarde datée, elle, la garde.
+  - Mot de passe perdu : bouton "Mot de passe oublié" sur l'écran de connexion.
